@@ -1,0 +1,65 @@
+<section class="featured-products">
+  <h2>Featured Products</h2>
+  <p>Explore our latest gadgets and electronics.</p>
+
+  <div class="product-grid">
+    {% for product in collections.all.products limit: 4 %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 500 }}"
+              alt="{{ product.title }}"
+              width="500"
+              height="500"
+              loading="lazy"
+            >
+          {% endif %}
+          <h3>{{ product.title }}</h3>
+          <p>{{ product.price | money }}</p>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  .featured-products {
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: auto;
+  }
+
+  .product-card a {
+    color: #111;
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}
