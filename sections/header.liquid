@@ -1,0 +1,41 @@
+<header class="site-header">
+  <div class="header-logo">
+    <a href="{{ routes.root_url }}">TechNova</a>
+  </div>
+
+  <nav class="header-menu">
+    <a href="{{ routes.root_url }}">Home</a>
+    <a href="/collections/all">Shop</a>
+    <a href="/pages/contact">Contact</a>
+  </nav>
+
+  <div class="header-cart">
+    <a href="{{ routes.cart_url }}">Cart</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: #111;
+    color: white;
+  }
+
+  .site-header a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+  }
+
+  .header-logo a {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .header-menu a:hover {
+    color: #d4af37;
+  }
+</style>
