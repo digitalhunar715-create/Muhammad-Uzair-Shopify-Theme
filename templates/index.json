@@ -4,6 +4,10 @@
       "type": "hero",
       "settings": {}
     },
+    "collections_list": {
+      "type": "collections-list",
+      "settings": {}
+    },
     "featured_products": {
       "type": "featured-products",
       "settings": {}
@@ -11,6 +15,7 @@
   },
   "order": [
     "hero",
+    "collections_list",
     "featured_products"
   ]
 }
