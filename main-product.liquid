@@ -1,0 +1,115 @@
+
+<section class="main-product">
+  <div class="product-image">
+    {% if product.featured_image %}
+      <img
+        src="{{ product.featured_image | image_url: width: 1000 }}"
+        alt="{{ product.title | escape }}"
+        width="1000"
+        height="1000"
+      >
+    {% endif %}
+  </div>
+
+  <div class="product-info">
+    <h1>{{ product.title }}</h1>
+
+    <p class="product-price">
+      {{ product.selected_or_first_available_variant.price | money }}
+    </p>
+
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+
+    {% form 'product', product %}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+      >
+
+      <label for="quantity">Quantity</label>
+      <input
+        type="number"
+        id="quantity"
+        name="quantity"
+        value="1"
+        min="1"
+      >
+
+      <button
+        type="submit"
+        {% unless product.available %}disabled{% endunless %}
+      >
+        {% if product.available %}
+          Add to Cart
+        {% else %}
+          Sold Out
+        {% endif %}
+      </button>
+    {% endform %}
+  </div>
+</section>
+
+<style>
+  .main-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 50px 5%;
+    align-items: center;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .product-info h1 {
+    color: #111;
+  }
+
+  .product-price {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d4af37;
+  }
+
+  .product-description {
+    margin: 20px 0;
+  }
+
+  .product-info input {
+    padding: 12px;
+    margin: 10px;
+  }
+
+  .product-info button {
+    display: block;
+    background: #d4af37;
+    color: #111;
+    border: none;
+    padding: 15px 30px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 700px) {
+    .main-product {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Product",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Product"
+    }
+  ]
+}
+{% endschema %}
