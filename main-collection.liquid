@@ -1,0 +1,84 @@
+
+<section class="main-collection">
+  <h1>{{ collection.title }}</h1>
+
+  {% if collection.description != blank %}
+    <div class="collection-description">
+      {{ collection.description }}
+    </div>
+  {% endif %}
+
+  <div class="collection-grid">
+    {% paginate collection.products by 12 %}
+
+      {% for product in collection.products %}
+        <div class="collection-product">
+
+          <a href="{{ product.url }}">
+            {% if product.featured_image %}
+              <img
+                src="{{ product.featured_image | image_url: width: 500 }}"
+                alt="{{ product.title | escape }}"
+                width="500"
+                height="500"
+                loading="lazy"
+              >
+            {% endif %}
+
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.price | money }}</p>
+          </a>
+
+        </div>
+      {% endfor %}
+
+      {{ paginate | default_pagination }}
+
+    {% endpaginate %}
+  </div>
+</section>
+
+<style>
+  .main-collection {
+    padding: 50px 5%;
+    text-align: center;
+  }
+
+  .collection-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+
+  .collection-product a {
+    color: #111;
+    text-decoration: none;
+  }
+
+  .collection-product img {
+    width: 100%;
+    height: auto;
+  }
+
+  .collection-product h3 {
+    font-size: 17px;
+  }
+
+  @media (max-width: 700px) {
+    .collection-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Collection"
+    }
+  ]
+}
+{% endschema %}
