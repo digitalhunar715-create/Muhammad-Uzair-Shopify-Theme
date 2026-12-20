@@ -1,0 +1,45 @@
+
+<section class="main-page">
+  <div class="page-content">
+    <h1>{{ page.title }}</h1>
+
+    <div class="page-description">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+<style>
+  .main-page {
+    padding: 60px 20px;
+    background: #fff;
+  }
+
+  .page-content {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .main-page h1 {
+    color: #111;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .page-description {
+    color: #555;
+    line-height: 1.8;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Page"
+    }
+  ]
+}
+{% endschema %}
