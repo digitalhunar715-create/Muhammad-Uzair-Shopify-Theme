@@ -1,0 +1,109 @@
+
+<section class="main-cart">
+  <h1>Your Shopping Cart</h1>
+
+  {% if cart.item_count > 0 %}
+
+    {% form 'cart', cart %}
+
+      {% for item in cart.items %}
+        <div class="cart-item">
+
+          {% if item.image %}
+            <img
+              src="{{ item.image | image_url: width: 200 }}"
+              alt="{{ item.title | escape }}"
+              width="120"
+              height="120"
+            >
+          {% endif %}
+
+          <div>
+            <h3>{{ item.product.title }}</h3>
+            <p>{{ item.final_price | money }}</p>
+
+            <label for="quantity-{{ item.key }}">Quantity</label>
+            <input
+              id="quantity-{{ item.key }}"
+              type="number"
+              name="updates[]"
+              value="{{ item.quantity }}"
+              min="0"
+            >
+
+            <a href="{{ item.url_to_remove }}">Remove</a>
+          </div>
+
+        </div>
+      {% endfor %}
+
+      <button type="submit" name="update">
+        Update Cart
+      </button>
+
+      <h2>Subtotal: {{ cart.total_price | money }}</h2>
+
+      <button type="submit" name="checkout">
+        Checkout
+      </button>
+
+    {% endform %}
+
+  {% else %}
+
+    <p>Your cart is empty.</p>
+    <a href="{{ routes.all_products_collection_url }}">
+      Continue Shopping
+    </a>
+
+  {% endif %}
+</section>
+
+<style>
+  .main-cart {
+    padding: 50px 5%;
+    text-align: center;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+
+  .cart-item img {
+    width: 120px;
+    height: auto;
+  }
+
+  .main-cart button {
+    background: #d4af37;
+    color: #111;
+    border: none;
+    padding: 14px 25px;
+    margin: 15px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    .cart-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Main Cart"
+    }
+  ]
+}
+{% endschema %}
