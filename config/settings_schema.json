@@ -1,0 +1,28 @@
+
+[
+  {
+    "name": "Theme Information",
+    "theme_name": "TechNova",
+    "theme_version": "1.0.0",
+    "theme_author": "Muhammad Uzair",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#f4f4f4"
+      },
+      {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#111111"
+      }
+    ]
+  }
+]
